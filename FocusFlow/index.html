@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset='utf-8'>
+    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+    <title>FocusFlow - TODO List</title>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <link href="https://fonts.googleapis.com/css?family=Hind&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/a81368914c.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1><span class="title">Focus</span>Flow.</h1>
+    <div class="inputDiv">
+        <input type="text" class="input" placeholder="What do you want to do...">
+        <button class="add">+</button>
+    </div>
+
+    <div class="container"></div>
+
+    <script>
+        const container = document.querySelector('.container');
+        const inputValue = document.querySelector('.input');
+        const add = document.querySelector('.add');
+
+        if(window.localStorage.getItem("todos") == undefined){
+            var todos = [];
+            window.localStorage.setItem("todos", JSON.stringify(todos));
+        }
+
+        var todosEX = window.localStorage.getItem("todos");
+        var todos = JSON.parse(todosEX);
+
+        class Item {
+            constructor(name, completed = false) {
+                this.createItem(name, completed);
+            }
+
+            createItem(name, completed) {
+                const itemBox = document.createElement('div');
+                itemBox.classList.add('item');
+
+                // ✅ Create checkbox
+                const checkbox = document.createElement('input');
+                checkbox.type = "checkbox";
+                checkbox.classList.add('check');
+                checkbox.checked = completed;
+
+                const input = document.createElement('input');
+                input.type = "text";
+                input.disabled = true;
+                input.value = name;
+                input.classList.add('item_input');
+
+                // ✅ Toggle completion
+                checkbox.addEventListener('change', () => {
+                    input.classList.toggle('completed', checkbox.checked);
+                    this.updateStorage(name, input.value, checkbox.checked);
+                });
+
+                const edit = document.createElement('button');
+                edit.classList.add('edit');
+                edit.innerHTML = "edit";
+                edit.addEventListener('click', () => this.edit(input, name, checkbox.checked));
+
+                const remove = document.createElement('button');
+                remove.classList.add('remove');
+                remove.innerHTML = "&times";
+                remove.addEventListener('click', () => this.remove(itemBox, name));
+
+                itemBox.appendChild(checkbox);
+                itemBox.appendChild(input);
+                itemBox.appendChild(edit);
+                itemBox.appendChild(remove);
+                container.appendChild(itemBox);
+            }
+
+            edit(input, name, completed) {
+                if (input.disabled == true) {
+                    input.disabled = !input.disabled;
+                    input.focus();
+                } else {
+                    input.disabled = !input.disabled;
+                    this.updateStorage(name, input.value, completed);
+                }
+            }
+
+            remove(itemBox, name) {
+                itemBox.parentNode.removeChild(itemBox);
+                todos = todos.filter(todo => todo.name !== name);
+                window.localStorage.setItem("todos", JSON.stringify(todos));
+            }
+
+            updateStorage(oldName, newName, completed) {
+                const index = todos.findIndex(todo => todo.name === oldName);
+                if (index !== -1) {
+                    todos[index] = { name: newName, completed };
+                    window.localStorage.setItem("todos", JSON.stringify(todos));
+                }
+            }
+        }
+
+        add.addEventListener('click', check);
+        window.addEventListener('keydown', (e) => {
+            if (e.which == 13) check();
+        });
+
+        function check() {
+            const value = inputValue.value.trim();
+            if (value !== "") {
+                new Item(value);
+                todos.push({ name: value, completed: false });
+                window.localStorage.setItem("todos", JSON.stringify(todos));
+                inputValue.value = "";
+            }
+        }
+
+        // ✅ Load existing todos
+        todos.forEach(todo => new Item(todo.name, todo.completed));
+    </script>
+</body>
+</html>

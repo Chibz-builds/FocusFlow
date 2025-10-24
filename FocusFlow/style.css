@@ -1,0 +1,218 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    height: 100%;
+    background-color: #0d1117;
+    box-sizing: border-box;
+}
+
+h1 {
+	color: darkgrey;
+	font-size: 3rem;
+	font-weight: 50;
+	text-align: center;
+	margin: 1rem 0 3rem; 
+	font-family: 'Hind', sans-serif;
+}
+
+.title{
+	color: #3f8efc;
+	text-transform: uppercase;
+	font-weight: 800;
+}
+
+.inputDiv{
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.input{
+    padding: 0.5rem 1rem;
+    outline: none;
+    border: none;
+    height: 50px;
+    border-radius: 25px;
+    width: 350px;
+    margin: 0.25rem;
+    transition: .5s;
+    font-size: 1.15rem;
+    background: darkgrey;
+}
+
+.add{
+	outline: none;
+    border: none;
+    height: 50px;
+    border-radius: 25px;
+    width: 50px;
+    background-color: #3f8efc;
+    color: darkgrey;
+    cursor: pointer;
+    transition: .5s;
+    margin: 0.25rem;
+    font-size: 2rem;
+}
+
+.add:hover{
+	opacity: 0.7;
+}
+
+.container{
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	text-align: center;
+	margin-top: 2rem;
+}
+
+.item{
+	padding: 0.5rem;
+	border-bottom: 4px solid darkgrey;
+	margin-bottom: 1.5rem;
+	color: darkgrey;
+}
+
+.item_input{
+	background: none;
+	outline: none;
+	border: none;
+	color: #fff;
+	font-size: 1.4rem;
+	width: 245px;
+}
+
+.edit{
+	background: none;
+	outline: none;
+	border: none;
+	color: #3f8efc;
+	font-size: 1.4rem;
+	font-family: 'Hind', sans-serif;
+	margin: 0 0.5rem;
+	cursor: pointer;
+}
+
+.remove{
+	background: none;
+	outline: none;
+	border: none;
+	color: #E00;
+	font-size: 1.4rem;
+	font-family: 'Hind', sans-serif;
+	cursor: pointer;
+}
+
+.completed {
+            text-decoration: line-through;
+            color: #555;
+        }
+
+        .check {
+  /* Remove default style */
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+
+  width: 20px;
+  height: 20px;
+  border: 2px solid #00bcd4;
+  border-radius: 50%;
+  background-color: transparent;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.3s ease;
+  outline: none;
+  margin-right: 12px;
+}
+
+/* Hover effect */
+.check:hover {
+  box-shadow: 0 0 8px #00bcd4;
+}
+
+/* When checked */
+.check:checked {
+  background-color: #00bcd4;
+  box-shadow: 0 0 10px #00bcd4, 0 0 20px #00bcd4;
+  border-color: #00bcd4;
+}
+
+/* Add a checkmark icon using pseudo-element */
+.check:checked::after {
+  content: "✔";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -55%);
+  font-size: 13px;
+  color: #0d1117; /* dark bg so it pops */
+  font-weight: bold;
+}
+
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2.3rem;
+  }
+
+  .input {
+    width: 80%;
+  }
+
+  .item_input {
+    width: 65%;
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 2rem;
+  }
+
+  .input {
+    width: 100%;
+    font-size: 1rem;
+  }
+
+  .add {
+    width: 45px;
+    height: 45px;
+    font-size: 1.7rem;
+  }
+
+  .item_input {
+    width: 60%;
+    font-size: 1.1rem;
+  }
+
+  .item {
+    padding: 0.4rem;
+  }
+}
+
+@media (max-width: 320px) {
+  h1 {
+    font-size: 1.7rem;
+  }
+
+  .input {
+    width: 95%;
+    font-size: 0.9rem;
+  }
+
+  .item_input {
+    width: 55%;
+    font-size: 1rem;
+  }
+
+  .check {
+    width: 18px;
+    height: 18px;
+  }
+}
